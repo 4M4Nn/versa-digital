@@ -4,6 +4,8 @@ import { ArrowUpRight } from "lucide-react";
 import type { ContentPage } from "@/types";
 import Breadcrumbs from "@/components/shared/Breadcrumbs";
 import ClosingCta from "@/components/shared/ClosingCta";
+import EnquiryBlock from "@/components/shared/EnquiryBlock";
+import { serviceForTopic } from "@/lib/data";
 
 export default function ContentHub({
   label,
@@ -68,6 +70,7 @@ export default function ContentHub({
           ))}
         </div>
       </section>
+      <EnquiryBlock defaultService={serviceForTopic(`${label} ${heading}`)} />
       <ClosingCta heading={ctaHeading} subtext={ctaSubtext} />
     </div>
   );

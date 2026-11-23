@@ -23,3 +23,28 @@ export function whatsappUrl(message?: string) {
   if (!message) return base;
   return `${base}?text=${encodeURIComponent(message)}`;
 }
+
+export function whatsappLeadUrl(d: {
+  name: string;
+  phone: string;
+  email?: string;
+  company?: string;
+  service?: string;
+  budget?: string;
+  message?: string;
+  page?: string;
+}) {
+  const lines = [
+    "Hello Versa Digital, I'd like to discuss a project.",
+    "",
+    `Name: ${d.name}`,
+    `Phone: ${d.phone}`,
+    d.email ? `Email: ${d.email}` : "",
+    d.company ? `Company: ${d.company}` : "",
+    d.service ? `Need: ${d.service}` : "",
+    d.budget ? `Budget: ${d.budget}` : "",
+    d.message ? `Details: ${d.message}` : "",
+    d.page ? `Page: https://www.versadigital.in${d.page}` : "",
+  ].filter((line, i) => i < 2 || line);
+  return whatsappUrl(lines.join("\n"));
+}

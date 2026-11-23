@@ -9,6 +9,7 @@ import ProofSection from "@/components/home/ProofSection";
 import InsightsSection from "@/components/home/InsightsSection";
 import FaqBlock from "@/components/shared/FaqBlock";
 import ClosingCta from "@/components/shared/ClosingCta";
+import EnquiryBlock from "@/components/shared/EnquiryBlock";
 import { GLOBAL_AREA_SERVED } from "@/components/shared/ServiceSchema";
 import { globalFaqs, portals, siteConfig } from "@/lib/data";
 
@@ -33,6 +34,7 @@ export default function HomePage() {
       <ProofSection />
       <InsightsSection />
       <FaqBlock faqs={globalFaqs.slice(0, 5)} heading="Questions international clients ask us" label="FAQ" />
+      <EnquiryBlock heading="Tell us what you need. We reply within one working day." />
       <ClosingCta
         heading="Let's build what's next."
         subtext="A 30-minute call with a senior strategist or engineer — in your time zone, with a clear next step at the end."

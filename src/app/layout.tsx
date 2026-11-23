@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import MobileStickyBar from "@/components/layout/MobileStickyBar";
+import DesktopWhatsApp from "@/components/layout/DesktopWhatsApp";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import { siteConfig } from "@/lib/data";
 
@@ -102,6 +103,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="pb-16 md:pb-0">{children}</main>
         <Footer />
         <MobileStickyBar />
+        <DesktopWhatsApp />
       </body>
     </html>
   );

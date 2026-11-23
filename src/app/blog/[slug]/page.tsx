@@ -3,9 +3,10 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { blogPosts, siteConfig } from "@/lib/data";
+import { blogPosts, serviceForTopic, siteConfig } from "@/lib/data";
 import { whatsappUrl } from "@/lib/whatsapp";
 import RichBody from "@/components/shared/RichBody";
+import EnquiryBlock from "@/components/shared/EnquiryBlock";
 
 const SITE_URL = "https://www.versadigital.in";
 
@@ -135,14 +136,22 @@ export default async function BlogPostPage({
             <p className="font-heading text-lg font-bold text-text-dark">
               Ready to put this into practice for your business?
             </p>
-            <a
-              href={whatsappUrl(`Hi Versa Digital, I read "${post.title}" and would like to talk.`)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2 rounded-full bg-violet px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-violet-light"
-            >
-              Book a Free Consultation <ArrowRight className="size-4" />
-            </a>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <a
+                href="#enquire"
+                className="inline-flex items-center gap-2 rounded-full bg-violet px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-violet-light"
+              >
+                Get a free plan & quote <ArrowRight className="size-4" />
+              </a>
+              <a
+                href={whatsappUrl(`Hi Versa Digital, I read "${post.title}" and would like to talk.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-violet/30 px-6 py-3 text-sm font-semibold text-violet transition-colors hover:bg-white"
+              >
+                WhatsApp us
+              </a>
+            </div>
           </div>
 
           {related.length > 0 && (
@@ -166,6 +175,8 @@ export default async function BlogPostPage({
           )}
         </div>
       </article>
+
+      <EnquiryBlock defaultService={serviceForTopic(`${post.category} ${post.title}`)} />
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </div>

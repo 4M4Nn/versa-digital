@@ -4,8 +4,9 @@ import type { ContentPage } from "@/types";
 import Breadcrumbs from "@/components/shared/Breadcrumbs";
 import ClosingCta from "@/components/shared/ClosingCta";
 import FaqBlock from "@/components/shared/FaqBlock";
+import EnquiryBlock from "@/components/shared/EnquiryBlock";
 import RichBody from "@/components/shared/RichBody";
-import { siteConfig } from "@/lib/data";
+import { serviceForTopic, siteConfig } from "@/lib/data";
 
 const SITE_URL = "https://www.versadigital.in";
 
@@ -113,6 +114,7 @@ export default function ContentPageView({
 
       <FaqBlock faqs={page.faqs} heading="Frequently asked questions" />
 
+      <EnquiryBlock defaultService={serviceForTopic(`${page.eyebrow} ${page.title}`)} />
       <ClosingCta heading={ctaHeading} subtext="Tell us your market and your goals. We'll come back with a clear plan, timeline and quote." />
     </div>
   );

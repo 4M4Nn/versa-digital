@@ -15,6 +15,7 @@ import { internationalPosts } from "@/lib/blog-international";
 import { globalPostsGulfUk } from "@/lib/blog-global-1";
 import { globalPostsAmericasApac } from "@/lib/blog-global-2";
 import { outsourcingErpPosts } from "@/lib/blog-outsourcing-erp";
+import { week4NovemberPosts } from "@/lib/blog-2026-11-week4";
 
 export const siteConfig = {
   name: "Versa Digital",
@@ -410,6 +411,7 @@ export const founders: Founder[] = [
 ];
 
 export const blogPosts: BlogPost[] = [
+  ...week4NovemberPosts,
   ...outsourcingErpPosts,
   ...internationalPosts,
   ...globalPostsGulfUk,
@@ -1492,3 +1494,54 @@ export const homePartnerContent = {
     { label: "See IT & ERP projects", href: "/projects" },
   ],
 };
+
+export const enquiryServiceOptions: string[] = [
+  "Custom ERP / Odoo / ERPNext",
+  "CRM, HRMS or internal platform",
+  "Outsourcing / subcontracting / white-label",
+  "Dedicated developers or team",
+  "Custom software or web app",
+  "Mobile app",
+  "AI agents, chatbots & automation",
+  "Website development",
+  "SEO, AEO & GEO (AI search)",
+  "Performance marketing & lead generation",
+  "Social media & branding",
+  "Not sure yet",
+];
+
+export const enquiryBudgetOptions: string[] = [
+  "Under US$2,000 / ₹1.5 lakh",
+  "US$2,000 – 10,000 / ₹1.5 – 8 lakh",
+  "US$10,000 – 50,000 / ₹8 – 40 lakh",
+  "US$50,000+ / ₹40 lakh+",
+  "Monthly retainer or dedicated team",
+  "Not decided yet",
+];
+
+export const enquiryBlockContent = {
+  label: "Free consultation",
+  heading: "Get a plan and a quote for your project.",
+  points: [
+    "Reply from a senior consultant within one working day",
+    "Clear scope, timeline and indicative cost — no obligation",
+    "NDA on request; calls in UAE, UK, US or India time",
+  ],
+};
+
+/** Pre-selects the enquiry form's service from a page's topic. */
+export function serviceForTopic(topic: string): string {
+  const t = topic.toLowerCase();
+  const has = (words: string) => new RegExp(`\\b(${words})\\b`).test(t);
+  if (has("erp|odoo|erpnext|zatca|e-invoicing|tally")) return "Custom ERP / Odoo / ERPNext";
+  if (has("outsourcing|outsource|subcontracting|subcontractor|white-label|white label|offshore|odc|staff augmentation")) return "Outsourcing / subcontracting / white-label";
+  if (has("aeo|geo|seo|search|chatgpt|gemini|perplexity|llms\\.txt|ai overviews|ai mode")) return "SEO, AEO & GEO (AI search)";
+  if (has("dedicated|developers|cto")) return "Dedicated developers or team";
+  if (has("crm|hrms|platforms?")) return "CRM, HRMS or internal platform";
+  if (has("ai agents?|agentic|chatbots?|automation|whatsapp|rag|llm")) return "AI agents, chatbots & automation";
+  if (has("apps?|mobile")) return "Mobile app";
+  if (has("ads|leads?|lead generation|marketing")) return "Performance marketing & lead generation";
+  if (has("software|web apps?|saas|mvp|qa|testing|projects?")) return "Custom software or web app";
+  if (has("websites?|web development|wordpress")) return "Website development";
+  return "";
+}

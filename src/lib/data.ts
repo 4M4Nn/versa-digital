@@ -16,6 +16,7 @@ import { globalPostsGulfUk } from "@/lib/blog-global-1";
 import { globalPostsAmericasApac } from "@/lib/blog-global-2";
 import { outsourcingErpPosts } from "@/lib/blog-outsourcing-erp";
 import { week4NovemberPosts } from "@/lib/blog-2026-11-week4";
+import { week2DecemberPosts, week2DecemberFaqs } from "@/lib/blog-2026-12-week2";
 
 export const siteConfig = {
   name: "Versa Digital",
@@ -411,6 +412,7 @@ export const founders: Founder[] = [
 ];
 
 export const blogPosts: BlogPost[] = [
+  ...week2DecemberPosts,
   ...week4NovemberPosts,
   ...outsourcingErpPosts,
   ...internationalPosts,
@@ -1198,6 +1200,7 @@ export const faqs: FaqItem[] = [
       "Ask ChatGPT and Perplexity the questions your customers would ask — 'best [your service] in [your city]', 'how much does [your service] cost in Kerala', 'who is [your business name]'. If your business doesn't appear, or appears with outdated or wrong information, or a competitor is recommended instead, your site needs an AEO audit. It takes five minutes and is free. We run it for any business that asks.",
   },
   ...globalFaqs,
+  ...week2DecemberFaqs,
 ];
 
 export const fullServices: FullService[] = [
